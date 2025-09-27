@@ -15,6 +15,8 @@ class _App extends State<App> {
   final _nome = TextEditingController();
   final _idade = TextEditingController();
   final keyForm = GlobalKey<FormState>();
+  final messengerKey = GlobalKey<ScaffoldMessengerState>();
+
   final DadosBD dao = DadosBD();
 
   Future<List<Pessoa>>? _futureLista;
@@ -32,7 +34,7 @@ class _App extends State<App> {
   Future<void> salvar() async {
     if (keyForm.currentState!.validate()) {
       await dao.add(
-        Pessoa(nome: _nome.text, idade: int.parse(_idade.text), id: 0),
+        Pessoa(nome: _nome.text, idade: int.parse(_idade.text), id: null),
       );
       _nome.clear();
       _idade.clear();
@@ -41,17 +43,21 @@ class _App extends State<App> {
   }
 
   Future<void> remover(Pessoa p) async {
-    await dao.remover(p.id);
+    await dao.remover(p.id!);
+
+    if (!mounted) return; // evita usar context quando o State já foi desmontado
+
     setState(_carregarLista);
-    ScaffoldMessenger.of(
-      context,
-    ).showSnackBar(const SnackBar(content: Text("Removido")));
+    messengerKey.currentState?.showSnackBar(
+      const SnackBar(content: Text("Removido")),
+    );
   }
 
   @override
   Widget build(BuildContext context) {
     return MaterialApp(
       home: Scaffold(
+        key: messengerKey,
         body: Form(
           key: keyForm,
           child: Column(
@@ -98,7 +104,7 @@ class _App extends State<App> {
                           background: Container(color: Colors.amber),
                           onDismissed: (_) => remover(p),
                           child: ListTile(
-                            title: Text('${p.nome}'),
+                            title: Text(p.nome),
                             subtitle: Text('${p.idade} anos'),
                             onLongPress: () => remover(p),
                             onTap: () {
