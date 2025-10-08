@@ -11,7 +11,7 @@ class App extends StatelessWidget {
     return MaterialApp(
       initialRoute: '/',
       routes: {'/segunda': (context) => SegundaTela()},
-      home: const PrimeiraTela(),
+      home: PrimeiraTela(),
     );
   }
 }
