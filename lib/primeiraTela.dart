@@ -13,7 +13,10 @@ class PrimeiraTela extends StatelessWidget {
             Text('Hello, World!'),
             ElevatedButton(
               onPressed: () {
-                Navigator.pushNamed(context, '/segunda');
+                Navigator.push(
+                  context,
+                  MaterialPageRoute(builder: (context) => SegundaTela()),
+                );
               },
               child: Text("Segunda tela"),
             ),
