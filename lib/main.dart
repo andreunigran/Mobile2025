@@ -9,6 +9,19 @@ class App extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return MaterialApp(
+      theme: ThemeData(
+        // Define a cor primária e de destaque.
+        primaryColor: Colors.blue,
+        // Define os estilos de texto padrão para a aplicação.
+        textTheme: TextTheme(
+          bodyLarge: TextStyle(fontSize: 18, color: Colors.red),
+          titleLarge: TextStyle(
+            fontWeight: FontWeight.bold,
+            fontSize: 24,
+            color: Colors.blue,
+          ),
+        ),
+      ),
       initialRoute: '/',
       routes: {'/segunda': (context) => SegundaTela()},
       home: PrimeiraTela(),

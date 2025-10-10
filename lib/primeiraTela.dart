@@ -13,7 +13,10 @@ class PrimeiraTela extends StatelessWidget {
       body: Center(
         child: Column(
           children: [
-            Text('Hello, World!'),
+            Text(
+              'Hello, World!',
+              style: Theme.of(context).textTheme.titleLarge,
+            ),
             ElevatedButton(
               onPressed: () {
                 Navigator.pushNamed(context, '/segunda');
