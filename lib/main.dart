@@ -22,6 +22,14 @@ class App extends StatelessWidget {
           ),
         ),
       ),
+     ,
+  // Tema para o modo escuro.
+  darkTheme: ThemeData(
+    brightness: Brightness.dark,
+    primarySwatch: Colors.teal,
+  ),
+  // Usa a configuração do sistema para decidir entre claro e escuro.
+  themeMode: ThemeMode.system, 
       initialRoute: '/',
       routes: {'/segunda': (context) => SegundaTela()},
       home: PrimeiraTela(),
