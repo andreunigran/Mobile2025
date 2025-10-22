@@ -1,9 +1,14 @@
-import 'package:exemplo01/primeiraTela.dart';
-import 'package:exemplo01/segundaTela.dart';
-import 'package:exemplo01/themes/theme.dart';
+import 'package:exemplo01/features/presentation/screens/primeiraTela.dart';
+import 'package:exemplo01/features/presentation/screens/segundaTela.dart';
+import 'package:exemplo01/app/themes/theme.dart';
 import 'package:flutter/material.dart';
+import 'package:hive_flutter/hive_flutter.dart';
 
-void main() => runApp(App());
+void main() async {
+  await Hive.initFlutter();
+
+  runApp(App());
+}
 
 class App extends StatelessWidget {
   App({super.key});
