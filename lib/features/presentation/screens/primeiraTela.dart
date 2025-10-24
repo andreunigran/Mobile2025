@@ -67,7 +67,7 @@ class _PrimeiraTelaState extends State<PrimeiraTela> {
                 trailing: IconButton(
                   icon: const Icon(Icons.delete, color: Colors.red),
                   onPressed: () async {
-                    await _controller.removerProduto(index);
+                    await _controller.removerProduto(produto.id);
                     _carregarProdutos(); // atualiza a lista após exclusão
                   },
                 ),

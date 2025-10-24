@@ -9,11 +9,11 @@ class ProdutoController {
     await _dao.salvarProduto(produto);
   }
 
-  Future<void> removerProduto(int index) async {
+  Future<void> removerProduto(String index) async {
     await _dao.removeProduto(index);
   }
 
-  Future<void> editarProduto(int index, String nome, double preco) async {
+  Future<void> editarProduto(String index, String nome, double preco) async {
     final produto = Produto(nome: nome, preco: preco);
     await _dao.editarProduto(index, produto);
   }

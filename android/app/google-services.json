@@ -1,0 +1,40 @@
+{
+  "project_info": {
+    "project_number": "9341445803",
+    "firebase_url": "https://produto-dc8dc-default-rtdb.firebaseio.com",
+    "project_id": "produto-dc8dc",
+    "storage_bucket": "produto-dc8dc.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:9341445803:android:ed32d5337823560f3df9ee",
+        "android_client_info": {
+          "package_name": "com.example.exemplo01"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "9341445803-7fmi8md8jhbe3uhdv5hv62ttrdct0gae.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyAiJ473v9QRJpBLrpKK4C6y6O_8Ip3DGuA"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "9341445803-7fmi8md8jhbe3uhdv5hv62ttrdct0gae.apps.googleusercontent.com",
+              "client_type": 3
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

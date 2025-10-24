@@ -1,44 +1,41 @@
 import 'package:exemplo01/features/models/Produto.dart';
-import 'package:hive_flutter/hive_flutter.dart';
+import 'package:firebase_database/firebase_database.dart';
 
 class ProdutoDao {
-  static const String boxName = 'ProdutoBox';
+  FirebaseDatabase database = FirebaseDatabase.instance;
 
   // 🔹 Salvar produto
   Future<void> salvarProduto(Produto produto) async {
-    final box = await Hive.openBox(boxName);
-    await box.add(produto.toMap());
+    DatabaseReference ref = database.ref('produtos').push();
+    ref.set(produto.toMap());
+    print("Dados escritos.");
   }
 
-  // 🔹 Listar todos os produtos
+  Future<void> editarProduto(String id, Produto produto) async {
+    DatabaseReference ref = database.ref('produtos/$id');
+    ref.update(produto.toMap());
+    print("Dados atualizados.");
+  }
+
+  Future<void> removeProduto(String id) async {
+    DatabaseReference ref = database.ref('produtos/$id');
+    ref.remove();
+    print("Dados deletados.");
+  }
+
+  // 🔹 Listar produtos
   Future<List<Produto>> listarProdutos() async {
-    final box = await Hive.openBox(boxName);
-    final produtos = box.values.map((e) {
-      final map = e as Map;
-      return Produto.fromMap(map);
-    }).toList();
+    DatabaseReference ref = database.ref('produtos');
+    DatabaseEvent event = await ref.once();
+    List<Produto> produtos = [];
+    if (event.snapshot.value != null) {
+      Map<dynamic, dynamic> map = event.snapshot.value as Map;
+      map.forEach((key, value) {
+        final produtoMap = Map<String, dynamic>.from(value as Map);
+        produtoMap['id'] = key; // 🔸 injeta o key como id
+        produtos.add(Produto.fromMap(produtoMap));
+      });
+    }
     return produtos;
-  }
-
-  // 🔹 Remover produto por índice
-  Future<void> removeProduto(int index) async {
-    final box = await Hive.openBox(boxName);
-    if (index >= 0 && index < box.length) {
-      await box.deleteAt(index);
-    }
-  }
-
-  // 🔹 Editar produto (atualizar no índice especificado)
-  Future<void> editarProduto(int index, Produto produto) async {
-    final box = await Hive.openBox(boxName);
-    if (index >= 0 && index < box.length) {
-      await box.putAt(index, {'nome': produto.nome, 'preco': produto.preco});
-    }
-  }
-
-  // 🔹 Limpar todos os produtos (opcional, útil em testes)
-  Future<void> limparProdutos() async {
-    final box = await Hive.openBox(boxName);
-    await box.clear();
   }
 }

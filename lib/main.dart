@@ -1,12 +1,12 @@
 import 'package:exemplo01/features/presentation/screens/primeiraTela.dart';
 import 'package:exemplo01/features/presentation/screens/segundaTela.dart';
 import 'package:exemplo01/app/themes/theme.dart';
+import 'package:exemplo01/firebase_options.dart';
+import 'package:firebase_core/firebase_core.dart';
 import 'package:flutter/material.dart';
-import 'package:hive_flutter/hive_flutter.dart';
 
 void main() async {
-  await Hive.initFlutter();
-
+  await Firebase.initializeApp(options: DefaultFirebaseOptions.currentPlatform);
   runApp(App());
 }
 
