@@ -20,10 +20,11 @@ class MeuDrawer extends Drawer {
             leading: Icon(Icons.home),
             title: Text('Home'),
             onTap: () {
-              if (context.widget.toString() == 'PrimeiraTela')
+              if (context.widget.toString() == 'PrimeiraTela') {
                 Navigator.pop(context);
-              else
-                Navigator.pushNamed(context, '/');
+              } else {
+                Navigator.pushNamed(context, '/primeira');
+              }
             },
           ),
           ListTile(

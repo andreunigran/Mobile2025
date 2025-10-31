@@ -1,5 +1,5 @@
 import 'package:exemplo01/common/widget/meuDrawer.dart';
-import 'package:exemplo01/features/presentation/controllers/produtoController.dart';
+import 'package:exemplo01/features/produtos/presentation/controllers/produtoController.dart';
 import 'package:flutter/material.dart';
 
 class SegundaTela extends StatelessWidget {

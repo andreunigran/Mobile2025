@@ -1,5 +1,5 @@
-import 'package:exemplo01/features/data/repository/ProdutoDao.dart';
-import 'package:exemplo01/features/models/Produto.dart';
+import 'package:exemplo01/features/produtos/data/repository/ProdutoDao.dart';
+import 'package:exemplo01/features/produtos/data/models/Produto.dart';
 
 class ProdutoController {
   final _dao = ProdutoDao();
